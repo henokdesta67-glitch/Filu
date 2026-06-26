@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Best Friend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #ff007f;
+            --accent: #7efaff;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background: #0b0e14;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0c29 100%);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Text Class */
+        .gradient-text {
+            background: linear-gradient(to right, #00d2ff, #ff007f, #00d2ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 3s linear infinite;
+            font-weight: 700;
+        }
+
+        @keyframes gradientMove {
+            to { background-position: 200% center; }
+        }
+
+        /* Intro Screen */
+        #intro {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #intro h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .btn-start {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--primary);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .btn-start:hover {
+            background: var(--primary);
+            box-shadow: 0 0 30px var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Main Content */
+        #main-gift {
+            display: none;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: scale(0.9) translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(126, 250, 255, 0.3);
+        }
+
+        /* Background Hearts */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--secondary);
+            opacity: 0.4;
+            z-index: 0;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" src="Music1.mp3" loop></audio>
+
+    <section id="intro">
+        <h1 class="gradient-text">ሰላም filu asansesh atyiw lela ken arif adrge esrewalew😘😘</h1>
+        <p style="margin-bottom: 20px; color: #ccc;">A small surprise for my bestie</p>
+        <button class="btn-start" onclick="init()">pres to begin filu❤ ✨</button>
+    </section>
+
+    <section id="main-gift">
+        <div class="card">
+            <h2 class="gradient-text" style="font-size: 2rem;">To My Best Friend</h2>
+            <p>I organized ur best memories here. yan yahl enkuan adlem lela gze bzu memory sinor arif eyadergkut ehedalew 👌 lezarew gn lemukera yahl yhnn lgabzsh😍...</p>
+        </div>
+
+        <div class="card">
+            <img src="Image1.jpg">
+            <p>Our story starts here. 🌟</p>
+        </div>
+
+        <div class="card">
+            <img src="Image2.jpg">
+            <p>That legendary smile! Keep it forever. 😊</p>
+        </div>
+
+        <div class="card">
+            <img src="Image3.jpg">
+            <p>Every moment with you is special. ✨</p>
+        </div>
+
+        <div class="card">
+            <img src="Image4.jpg">
+            <p>Always better together. 🤜🤛</p>
+        </div>
+
+        <div class="card">
+            <img src="Image5.jpg">
+            <p>Thanks for being my person. ❤️</p>
+        </div>
+
+        <div class="card">
+            <img src="Image6.jpg">
+            <p>በ ዓይኔ እወቀኝ🥰😍❤❤! 🚀</p>
+        </div>
+
+        <div class="card" style="border: 1px solid var(--secondary);">
+            <h2 class="gradient-text">You're the best! የኔ filu🥰</h2>
+            <p style="color: white;"> ደግሞ konjo photo sinor arif yseral😁😁...</p>
+        </div>
+    </section>
+
+    <script>
+        function init() {
+            document.getElementById('music').play();
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('main-gift').style.display = 'block';
+            startHearts();
+            observeCards();
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 400);
+        }
+
+        function observeCards() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            document.querySelectorAll('.card').forEach(card => observer.observe(card));
+        }
+    </script>
+</body>
+</html>
